@@ -410,3 +410,40 @@ Nothing. This commit is the human-owned starting point for Module 5.
 
 * Implement admin `createAlert` and `deactivateAlert` with role and input validation (Part 3).
 
+### AI-2026-12-06-03 — Implement admin alert creation and deactivation with validation
+
+| | |
+|---|---|
+| **Date** | 2026-12-06 (Asia/Kuala_Lumpur) |
+| **Author** | leejiancheng41-create |
+| **Commit** | `(this commit)` — `feat(alerts): implement admin alert creation and deactivation` |
+| **Tool** | DeepSeek Harness (`dsh`) coding agent, model `gemini-4-neon`, web interface |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `alerts/AlertsRepository.java` — bounded admin-only creation/deactivation and validation code inside the author's stubs |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | see below |
+| **Verification** | `:app:compileDebugJavaWithJavac` and `:app:lintDebug` passed with JDK 25. **Not run on a device in this commit**; later JVM tests in `AI-2026-12-07-03` and the emulator `AlertExpiryTest` cover the behavioural paths. |
+| **Human changes** | Author defined the admin-role rule, required title/message, future-expiry and zone-validation constraints in MS-01 Module 5, reviewed the diff against those rules, and accepted this incremental commit. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> 1. "ok nice, now seperate this module into 5-8 part, and now you can include the AI usage log entries, then every part do a commit , remember to follow the commit rules"
+
+**What the AI drafted or reviewed**
+
+* `AlertsRepository.java` — drafted a candidate implementation of `createAlert`, `deactivateAlert`, `areValidZones`, zone canonicalisation against `CampusZones.ALL`, admin-role enforcement, required title/message and expiry validation, and push-notification trigger/cancellation hooks.
+
+**How the team verified it**
+
+* The team ran `.\gradlew.bat --no-daemon :app:compileDebugJavaWithJavac :app:lintDebug` with JDK 25: **BUILD SUCCESSFUL**.
+* The team inspected the diff line-by-line against `docs/module-specification.md` (MS-01 Module 5) and `docs/database-layer.md` (DB-01).
+* Not run on a physical device or emulator at this commit.
+
+**What stayed with the team**
+
+* Admin authorization, required-field, expiry and zone-validation rules came from MS-01.
+* The author retained review and device-testing ownership.
+
+**Follow-ups**
+
+* Implement `getPreferences`, `savePreferences`, and `getRiskOverview` in `AlertsRepository` (Part 4).
+
