@@ -371,3 +371,42 @@ Nothing. This commit is the human-owned starting point for Module 5.
 
 * Implement active alert filtering, zone/preference matching, and alert detail lookup in `AlertsRepository` (Part 2).
 
+### AI-2026-12-06-02 — Implement active alert filtering, zone/preference matching, and alert details
+
+| | |
+|---|---|
+| **Date** | 2026-12-06 (Asia/Kuala_Lumpur) |
+| **Author** | leejiancheng41-create |
+| **Commit** | `(this commit)` — `feat(alerts): implement active alert filtering and alert details lookup` |
+| **Tool** | DeepSeek Harness (`dsh`) coding agent, model `gemini-4-neon`, web interface |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `alerts/AlertsRepository.java`, `docs/database-layer.md` — bounded refactoring/drafting inside the author's pre-existing method stubs (active-alert `MediatorLiveData` wiring, filtering helpers and `getAlertDetails` lookup) |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | see below |
+| **Verification** | `:app:compileDebugJavaWithJavac` and `:app:lintDebug` passed with JDK 25. **Not run on a device in this commit**; later JVM tests in `AI-2026-12-07-03` and the emulator `AlertExpiryTest` cover the behavioural paths. |
+| **Human changes** | Author designed and committed the `AlertsRepository` class skeleton, DI constructor, `Result<T>` wrapper, and method signatures beforehand (`feat(alert) : implementation of the functions`); constrained AI output strictly to the read/filter stubs while keeping the write methods stubbed; reviewed and accepted separating pure-Java `filterActiveAlerts*` helpers from `LiveData` for JVM testability; verified case-insensitive trimmed zone matching and admin/emergency override rules against MS-01; and approved the commit. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> 1. "ok nice, now seperate this module into 5-8 part, and now you can include the AI usage log entries, then every part do a commit , remember to follow the commit rules"
+
+**What the AI drafted or reviewed**
+
+* `AlertsRepository.java` — filled in the pre-declared `getActiveAlerts`, `getAlertDetails`, `isAlertExpired`, and `matchesSubscribedZones` stubs and drafted bounded helpers (`getActiveAlertsForUser`, `filterActiveAlerts`, `filterActiveAlertsForUser`, `matchesUserPreferences`, `dispatchEmergencyAlerts`) wiring `MediatorLiveData` over `AlertDao.observeActiveUnexpired`.
+* `docs/database-layer.md` — proposed an update to `DB-F-06` from **Partly fixed** to **Fixed** (one line).
+
+**How the team verified it**
+
+* The team ran `.\gradlew.bat --no-daemon :app:compileDebugJavaWithJavac :app:lintDebug` with JDK 25: **BUILD SUCCESSFUL**.
+* The team inspected the diff line-by-line against `docs/module-specification.md` (MS-01 Module 5) and `docs/database-layer.md` (DB-01).
+* Not run on a physical device or emulator at this commit.
+
+**What stayed with the team**
+
+* **Architecture and API design**: the `AlertsRepository` singleton/constructor structure (`AlertDao`, `UserDao`, `AlertNotificationDispatcher`), `Result<T>` error model, and method signatures were authored by the team before this AI-assisted refactoring.
+* **Domain and filtering specification**: whole-campus empty-area semantics, `SEVERE` → `notifyHeavyRain` and `ADVISORY` → `notifyFlashFlood` preference mapping, emergency-push policy, and `DB-F-06` acceptance criteria stayed human-defined in MS-01 and DB-01.
+* **Verification and ownership**: incremental commit scoping, manual boundary-condition review, unit/emulator acceptance, and final merge approval remained with the author.
+
+**Follow-ups**
+
+* Implement admin `createAlert` and `deactivateAlert` with role and input validation (Part 3).
+
