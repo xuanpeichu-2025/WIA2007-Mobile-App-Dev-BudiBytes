@@ -331,3 +331,43 @@ Nothing. This commit is the human-owned starting point for Module 5.
 **Follow-ups**
 
 * Implement the bounded Module 5 methods in `AI-2026-12-06-01` through `AI-2026-12-07-03`.
+
+### AI-2026-12-06-01 — Add unexpired alert DAO queries and demo alert seeding
+
+| | |
+|---|---|
+| **Date** | 2026-12-06 (Asia/Kuala_Lumpur) |
+| **Author** | leejiancheng41-create |
+| **Commit** | `(this commit)` — `feat(alerts): add unexpired alert DAO queries and demo alert seed` |
+| **Tool** | DeepSeek Harness (`dsh`) coding agent, model `gemini-4-neon`, web interface |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `database/AlertDao.java`, `data/repository/DemoData.java`, `docs/database-layer.md` — bounded query, seed and documentation changes inside the author's existing Module 5 skeleton |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | see below |
+| **Verification** | `:app:compileDebugJavaWithJavac` and `:app:lintDebug` passed with JDK 25. **Not run on a device in this commit**; later JVM tests in `AI-2026-12-07-03` and the emulator `AlertExpiryTest` cover the behavioural paths. |
+| **Human changes** | Author committed the human-owned Module 5 skeleton (`feat(alert) : implementation of the functions`) and reviewed this diff against MS-01 Module 5 and DB-01 before accepting this incremental commit. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> 1. "ok nice, now seperate this module into 5-8 part, and now you can include the AI usage log entries, then every part do a commit , remember to follow the commit rules"
+
+**What the AI drafted or reviewed**
+
+* `AlertDao.java` — proposed switching `upsert` to `@Upsert` and drafted `observeActiveUnexpired(long)`, `getActiveUnexpired(long)`, and `count()` to exclude expired alerts at query level (DB-F-06).
+* `DemoData.java` — drafted `seedAlerts` with three sample UM campus alerts (`SEVERE`, `ADVISORY`, `INFO`) seeded when the alerts table is empty.
+* `docs/database-layer.md` — proposed an update to §4 (`getActiveAlerts`) and §6 (`DB-F-06`) to match the new DAO queries.
+
+**How the team verified it**
+
+* The team ran `.\gradlew.bat --no-daemon :app:compileDebugJavaWithJavac :app:lintDebug` with JDK 25: **BUILD SUCCESSFUL**.
+* The team inspected the diff line-by-line against `docs/module-specification.md` (MS-01 Module 5) and `docs/database-layer.md` (DB-01).
+* Not run on a physical device or emulator at this commit.
+
+**What stayed with the team**
+
+* The query contract, `Alert`/`AlertLevel` model, and demo-seed content were already part of the author's Module 5 design.
+* The author accepted the increment and remained responsible for later runtime verification.
+
+**Follow-ups**
+
+* Implement active alert filtering, zone/preference matching, and alert detail lookup in `AlertsRepository` (Part 2).
+
