@@ -296,3 +296,38 @@ the ten edited Activity files are `CampusHome`, `Dashboard`, `MyReports`, `Notif
 
 * Run the app on the API 37 emulator: confirm the theme keeps its background, colours and `NoActionBar` parent, and that the navigation bar still renders light.
 * `docs/activity-lifecycle-plan.md` still documents the removed `onBackPressed()` override (PR #7 replaced it with `OnBackPressedDispatcher`); that needs its own documentation pass.
+
+### AI-2026-12-06-00 — Human-authored Module 5 alert skeleton (no AI used)
+
+| | |
+|---|---|
+| **Date** | 2026-12-06 (Asia/Kuala_Lumpur) |
+| **Author** | leejiancheng41-create |
+| **Commit** | `(this commit)` — `feat(alert) : implementation of the functions` |
+| **Tool** | None — human-authored |
+| **AI used for** | None |
+| **Level 2 scope** | No AI used for this commit. |
+| **Prompts** | None |
+| **Verification** | The six Java classes were part of the Module 5 build; no device or emulator run was performed in this commit. |
+| **Human changes** | Author designed the package layout, constructor/DI shape, method signatures, `Result<T>` wrapper, and the config/enums needed by the later bounded implementations. |
+
+**Prompts**
+
+None. No AI tool was used for this commit.
+
+**What the AI drafted or reviewed**
+
+Nothing. This commit is the human-owned starting point for Module 5.
+
+**How the team verified it**
+
+* The skeleton was compiled as part of the Module 5 work; runtime behaviour was verified only after the later implementations and tests.
+* No device or emulator run was performed in this commit.
+
+**What stayed with the team**
+
+* The class boundaries, dependencies, `Result<T>` error model, method signatures, and the decision to leave every method stubbed until it could be implemented in small reviewed increments.
+
+**Follow-ups**
+
+* Implement the bounded Module 5 methods in `AI-2026-12-06-01` through `AI-2026-12-07-03`.
