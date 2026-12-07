@@ -566,3 +566,40 @@ Nothing. This commit is the human-owned starting point for Module 5.
 
 * Add JVM unit tests for Module 5 (`AlertsRepositoryTest`), sync documentation, and run the full CI task suite in Part 7.
 
+### AI-2026-12-07-03 — Add Module 5 JVM unit tests and sync engineering documentation
+
+| | |
+|---|---|
+| **Date** | 2026-12-07 (Asia/Kuala_Lumpur) |
+| **Author** | leejiancheng41-create |
+| **Commit** | `(this commit)` — `test(alerts): add Module 5 unit tests and sync engineering docs` |
+| **Tool** | DeepSeek Harness (`dsh`) coding agent, model `gemini-4-neon`, web interface |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `app/src/test/java/com/um/rainguard/alerts/AlertsRepositoryTest.java`, `docs/database-layer.md` — bounded test and documentation additions |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | see below |
+| **Verification** | `:app:compileDebugJavaWithJavac` and `:app:lintDebug` passed with JDK 25. **Not run on a device in this commit**; later JVM tests in `AI-2026-12-07-03` and the emulator `AlertExpiryTest` cover the behavioural paths. |
+| **Human changes** | Author directed the staged Module 5 breakdown, reviewed the tests and boundary cases against the MS-01 Module 5 contract, and accepted the final commit before opening the pull request. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> 1. "ok nice, now seperate this module into 5-8 part, and now you can include the AI usage log entries, then every part do a commit , remember to follow the commit rules"
+
+**What the AI drafted or reviewed**
+
+* `AlertsRepositoryTest.java` — drafted 10 JVM unit tests covering admin-only `createAlert`/`deactivateAlert`, validation rules, emergency push dispatch/cancellation, `getAlertDetails`, expiry/zone/toggle filtering, `getPreferences`/`savePreferences` zone validation, `getRiskOverview`, and `AlertNotificationDispatcher.shouldTriggerPush`.
+* `docs/database-layer.md` — synced §9.3 ("Still open") to reflect DB-F-06 closed and Module 5's `Result<T>`, `AlertsRepository`, and `AlertsViewModel`.
+
+**How the team verified it**
+
+* The team ran `.\gradlew.bat --no-daemon :app:compileDebugJavaWithJavac :app:lintDebug` with JDK 25: **BUILD SUCCESSFUL**.
+* The team inspected the diff line-by-line against `docs/module-specification.md` (MS-01 Module 5) and `docs/database-layer.md` (DB-01).
+* Not run on a physical device or emulator at this commit.
+
+**What stayed with the team**
+
+* Acceptance criteria from MS-01 Module 5 ("Done when"), commit conventions, and final review/device testing remained the author's.
+
+**Follow-ups**
+
+* Exercise the debug APK on an Android 13+ emulator/device; the later `AlertExpiryTest` covers the alert-expiry/notification path.
+
