@@ -525,3 +525,44 @@ Nothing. This commit is the human-owned starting point for Module 5.
 
 * Wire Module 5 UI screens (`NotificationsActivity`, `RiskOverviewActivity`, the `BaseActivity` preferences sheet, alert-detail and admin-create dialogs) in Part 6.
 
+### AI-2026-12-07-02 — Wire Module 5 UI screens for alerts, admin actions, preferences, and risk overview
+
+| | |
+|---|---|
+| **Date** | 2026-12-07 (Asia/Kuala_Lumpur) |
+| **Author** | leejiancheng41-create |
+| **Commit** | `(this commit)` — `feat(alerts): wire Module 5 UI for alerts, admin actions, preferences, and risk overview` |
+| **Tool** | DeepSeek Harness (`dsh`) coding agent, model `gemini-4-neon`, web interface |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `NotificationsActivity.java`, `RiskOverviewActivity.java`, `BaseActivity.java`, `UIUtils.java`, the notification/risk/dialog layouts, and `docs/layout-view-hierarchy.md` — bounded UI wiring against the existing layouts and palette |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | see below |
+| **Verification** | `:app:compileDebugJavaWithJavac` and `:app:lintDebug` passed with JDK 25. **Not run on a device in this commit**; later JVM tests in `AI-2026-12-07-03` and the emulator `AlertExpiryTest` cover the behavioural paths. |
+| **Human changes** | Author resumed and directed the staged UI work, reviewed the screen structure, palette/card conventions, role visibility and notification dialogs against UI-01/MS-01, and accepted this incremental commit. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> 1. "ok nice, now seperate this module into 5-8 part, and now you can include the AI usage log entries, then every part do a commit , remember to follow the commit rules"
+
+**What the AI drafted or reviewed**
+
+* Drafted reusable `item_alert_card.xml`, `dialog_create_alert.xml`, and `item_hotspot_risk_card.xml` layouts.
+* Drafted wiring for `NotificationsActivity` to `AlertsViewModel` for active alerts, precautions, admin create/deactivate dialogs, and the Android 13 notification-permission request.
+* Proposed replacing static hotspot cards in `RiskOverviewActivity` with dynamic `RiskOverview` rendering from `AlertsViewModel`.
+* Drafted routing for `BaseActivity` preference-sheet saves through `AlertsRepository.savePreferences` and drafted alert-level label/colour helpers in `UIUtils`.
+* Drafted a change to `docs/layout-view-hierarchy.md` §5.1/§5.2 for the new and proposed changing layouts.
+
+**How the team verified it**
+
+* The team ran `.\gradlew.bat --no-daemon :app:compileDebugJavaWithJavac :app:lintDebug` with JDK 25: **BUILD SUCCESSFUL**.
+* The team inspected the diff line-by-line against `docs/module-specification.md` (MS-01 Module 5) and `docs/database-layer.md` (DB-01).
+* Not run on a physical device or emulator at this commit.
+
+**What stayed with the team**
+
+* Screen structure, palette/card conventions, role-specific visibility, and dialog content were author-defined.
+* The author retained final UI and on-device acceptance responsibility.
+
+**Follow-ups**
+
+* Add JVM unit tests for Module 5 (`AlertsRepositoryTest`), sync documentation, and run the full CI task suite in Part 7.
+
