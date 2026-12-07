@@ -485,3 +485,43 @@ Nothing. This commit is the human-owned starting point for Module 5.
 
 * Implement `AlertNotificationDispatcher` push notifications, the Android 13 `POST_NOTIFICATIONS` permission, and `AlertsViewModel` background wiring (Part 5).
 
+### AI-2026-12-07-01 — Implement emergency push notifications and AlertsViewModel async wiring
+
+| | |
+|---|---|
+| **Date** | 2026-12-07 (Asia/Kuala_Lumpur) |
+| **Author** | leejiancheng41-create |
+| **Commit** | `(this commit)` — `feat(alerts): implement emergency push notifications and AlertsViewModel wiring` |
+| **Tool** | DeepSeek Harness (`dsh`) coding agent, model `gemini-4-neon`, web interface |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `AndroidManifest.xml`, `alerts/AlertNotificationDispatcher.java`, `alerts/AlertsViewModel.java`, `docs/database-layer.md` — bounded notification-channel and ViewModel wiring |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | see below |
+| **Verification** | `:app:compileDebugJavaWithJavac` and `:app:lintDebug` passed with JDK 25. **Not run on a device in this commit**; later JVM tests in `AI-2026-12-07-03` and the emulator `AlertExpiryTest` cover the behavioural paths. |
+| **Human changes** | Author paused and resumed the staged work, confirmed the 2026-12-07 date for the log, reviewed the notification/channel and executor wiring against MS-01, and accepted this incremental commit. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> 1. "ok nice, now seperate this module into 5-8 part, and now you can include the AI usage log entries, then every part do a commit , remember to follow the commit rules"
+
+**What the AI drafted or reviewed**
+
+* `AndroidManifest.xml` — declared `android.permission.POST_NOTIFICATIONS` for Android 13+ push notifications.
+* `AlertNotificationDispatcher.java` — drafted a candidate implementation of notification channels (O+), `shouldTriggerPush` (`isActive && EMERGENCY`), deduplicated `dispatchEmergencyNotification` with API 33 permission guard and precautions `BigTextStyle`, and `cancelNotification`.
+* `AlertsViewModel.java` — drafted wiring for `getActiveAlertsForUser`, `loadAlertDetails`, `createAlert`, `deactivateAlert`, `loadPreferences`, `savePreferences`, and `loadRiskOverview` onto `RainGuardDatabase.databaseExecutor` and `LiveData`.
+* `docs/database-layer.md` — proposed an update to DB-F-07 to record `Result<T>` and Module 5's Repository/ViewModel.
+
+**How the team verified it**
+
+* The team ran `.\gradlew.bat --no-daemon :app:compileDebugJavaWithJavac :app:lintDebug` with JDK 25: **BUILD SUCCESSFUL**.
+* The team inspected the diff line-by-line against `docs/module-specification.md` (MS-01 Module 5) and `docs/database-layer.md` (DB-01).
+* Not run on a physical device or emulator at this commit.
+
+**What stayed with the team**
+
+* Notification-channel behaviour, the API 33 permission guard, emergency-only trigger policy, and keeping writes on the existing database executor were author-reviewed.
+* Device notification testing remained a tracked QA item, later covered by `AlertExpiryTest`.
+
+**Follow-ups**
+
+* Wire Module 5 UI screens (`NotificationsActivity`, `RiskOverviewActivity`, the `BaseActivity` preferences sheet, alert-detail and admin-create dialogs) in Part 6.
+
