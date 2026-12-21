@@ -1028,3 +1028,42 @@ The prompt was issued with the project GitHub URL and a screenshot of Section 5 
 
 * Push `feature/module-1-hazardreporting` and open/merge the Pull Request into `main` (or run `HazardReportingModuleTest` + `CampusFlowTest` on a disposable emulator).
 
+### AI-2026-12-22-15 — Filter campus hazards by report age and record map/QA regression evidence
+
+| | |
+|---|---|
+| **Date** | 2026-12-22 (Asia/Kuala_Lumpur) |
+| **Author** | ZIXIANG2025 |
+| **Commit** | `(this commit)` — `Filter campus hazards by report age and record map and QA regression evidence` |
+| **Tool** | OpenAI Codex desktop, GPT-6, desktop app |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `CampusMap.java`, `HazardMapActivity.java`, `screen_hazard_map.xml`, `CampusMapTest.java`, `qa-devops-deliverables/all-modules/` evidence |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | The exact chat wording was not retained. The task record in the session summary was: add a rolling report-age filter to the public campus map, cover boundary and screen-recreation cases, and record the map/QA regression evidence without publishing raw report text or photos. |
+| **Verification** | The commit adds `qa-devops-deliverables/all-modules/logs/map-recency.csv` and `evidence.md`; the rolling-window boundary and screen-recreation checks are recorded there. The public map projection still excludes photos and free text. |
+| **Human changes** | ZIXIANG2025 specified the rolling time window and regression scope, reviewed the map filter, screen-resume refresh and QA evidence, and accepted the commit. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> The exact prompt text was not preserved in the repository. The task is reconstructed from the commit and the contemporaneous session summary; it is not presented as a verbatim quote.
+
+**What the AI drafted or reviewed**
+
+* `CampusMap.Window` and a new `filter(..., Window, now)` overload for all-time, last-24-hours and last-7-days views, with future timestamps excluded.
+* `HazardMapActivity` recency spinner, `onResume()` refresh, and proposed an update to preset/filter wiring.
+* `screen_hazard_map.xml` "Reported within" filter and `CampusMapTest` boundary coverage.
+* `docs/module-2-map-report.md` and `qa-devops-deliverables/all-modules/` map-recency evidence and test-matrix updates.
+
+**How the team verified it**
+
+* The map recency checks and evidence are recorded in `qa-devops-deliverables/all-modules/logs/map-recency.csv` and `evidence.md`.
+* `CampusMapTest` covers the rolling-window boundaries and screen-recreation state.
+* The public map's privacy projection was rechecked: no raw report description or photo is included.
+
+**What stayed with the team**
+
+* The time-window semantics, the public/private projection boundary, and the regression scope were author-defined.
+
+**Follow-ups**
+
+* Resolve the remaining open cross-module test results listed in the QA matrix before submission.
+
