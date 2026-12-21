@@ -639,3 +639,47 @@ Nothing. This commit is the human-owned starting point for Module 5.
 
 * Optional addition of `AiTriageModuleTest.java` for Module 3 AI Triage log testing.
 
+### AI-2026-12-21-01 — Implement Module 2 Campus Hazard Map and automate validation
+
+| | |
+|---|---|
+| **Date** | 2026-12-21 (Asia/Kuala_Lumpur) |
+| **Author** | ZIXIANG2025 |
+| **Commit** | `(this commit)` — `feat: implement campus hazard map and automate validation` |
+| **Tool** | OpenAI Codex desktop, GPT-6, desktop app |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `hazardmap/`, `PublicHazards`, the report-location handoff, the demo triage fallback, and `qa-devops-deliverables/` validation evidence |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | see below |
+| **Verification** | Team-executed Gradle build and lint; 8 JVM checks, two runs of 24 Android checks, screenshots, and 12 synthetic triage cases. See `qa-devops-deliverables/validation.md`. **Not run on a participant's external device; UM participant sessions were not conducted.** |
+| **Human changes** | ZIXIANG2025 defined the Module 2 product contract in MS-01 (offline campus diagram, verified/in-progress public projection, privacy boundary, Report-here handoff) and the Section 5 validation scope, reviewed the generated implementation and evidence in PR #13, and approved the merge. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> 1. "帮我完成， 然后同时我也是 test automation engineer，跟着这张图来test"
+
+The prompt was issued with the project GitHub URL and a screenshot of Section 5 covering testing, AI evaluation and user-study results if conducted.
+
+**What the AI drafted or reviewed**
+
+* `app/src/main/java/com/um/rainguard/ui/hazardmap/` — the Module 2 offline campus map, pin selection, map filters, public hazard projection, and the prefilled Report-here flow.
+* `PublicHazards.java` and related report-location code — the public data handoff and the privacy projection that omits raw report text and photos.
+* `DemoAiTriageClient` and `AiTriageService` follow-up — demo triage safety wording, complete-obstruction handling, location warnings, and fallback behaviour.
+* JVM, Room and Android UI tests, the Windows emulator runner, and `qa-devops-deliverables/validation.md` with automated results, screenshots, timings and 12 synthetic triage cases.
+
+**How the team verified it**
+
+* The team ran Gradle build and lint; 8 JVM checks and two runs of 24 Android checks passed, and 12 synthetic triage cases were evaluated.
+* The evidence is recorded in `qa-devops-deliverables/validation.md` and `qa-devops-deliverables/evidence-2026-12-21/`.
+* No UM participant session was conducted; that remains a separate voluntary activity outside this commit.
+
+**What stayed with the team**
+
+* The Module 2 product boundaries in MS-01 (what is public, what is private, which report states appear on the map, and how Report here hands off location) were team decisions.
+* The validation scope and acceptance of the evidence were the author's. The AI's validation report was reviewed by the author before the PR was merged.
+* The demo triage behaviour and privacy constraints came from the team's Module 2/3 requirements, not from the AI.
+
+**Follow-ups**
+
+* Run the suggested independent campus-user check and decide whether any remaining UM participant study is needed for the submission.
+* Keep the public map limited to the approved projection; do not add raw descriptions or photos to the public payload.
+
