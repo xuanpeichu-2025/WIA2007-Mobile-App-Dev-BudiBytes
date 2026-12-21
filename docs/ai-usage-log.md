@@ -683,3 +683,41 @@ The prompt was issued with the project GitHub URL and a screenshot of Section 5 
 * Run the suggested independent campus-user check and decide whether any remaining UM participant study is needed for the submission.
 * Keep the public map limited to the approved projection; do not add raw descriptions or photos to the public payload.
 
+### AI-2026-12-21-02 — Fix PR #10 merge conflict artifacts in RiskOverviewActivity and database-layer.md
+
+| | |
+|---|---|
+| **Date** | 2026-12-21 (Asia/Kuala_Lumpur) |
+| **Author** | leejiancheng41-create |
+| **Commit** | `(this commit)` — `fix(alerts): resolve merge conflict artifacts in RiskOverviewActivity and DB-01` |
+| **Tool** | DeepSeek Harness (`dsh`) coding agent, model `gemini-4-neon`, web interface |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `ui/riskoverview/RiskOverviewActivity.java`, `docs/database-layer.md` |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | see below |
+| **Verification** | `:app:lintDebug`, `:app:testDebugUnitTest` (18/18 passed: `AlertsRepositoryTest` 10, `CampusMapTest` 7, `ExampleUnitTest` 1), `:app:compileDebugAndroidTestJavaWithJavac`, and `:app:assembleDebug` passed with JDK 25. **Not run on a device.** |
+| **Human changes** | Author requested checking and resolving the PR #10 conflict failure and owns final PR review and merge. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> 1. "gh pr checkout 10
+>    its now got conflict issue, please help me to check and solve it"
+
+**What the AI drafted or reviewed**
+
+* `app/src/main/java/com/um/rainguard/ui/riskoverview/RiskOverviewActivity.java` — proposed removing the stray unclosed `renderRisks(List<Report>)` signature left by merge commit `00d8458` above `renderRisks(List<HazardPublic>)`, restored the `binding == null || reports == null` guard inside `renderRisks(List<HazardPublic>)`, and proposed removing unused `Report` and `ReportStatus` imports.
+* `docs/database-layer.md` — proposed removing duplicated pre-merge sentences in §9.3 left over from merge commit `00d8458`.
+
+**How the team verified it**
+
+* The team inspected GitHub Actions failed job `156736352279` on PR #10 (`RiskOverviewActivity.java:88: error: illegal start of expression`) and audited the merge diff of `00d8458` plus scanned the repo for leftover conflict markers (none found).
+* The team ran `.\gradlew.bat --no-daemon :app:lintDebug :app:testDebugUnitTest :app:compileDebugAndroidTestJavaWithJavac :app:assembleDebug` with JDK 25: **BUILD SUCCESSFUL**; 18/18 JVM unit tests passed.
+* Not run on a physical device or emulator.
+
+**What stayed with the team**
+
+* Initiating the PR #10 check, reviewing the conflict fix, and approving the pull request merge.
+
+**Follow-ups**
+
+* Verify PR #10's GitHub Actions check (`Lint, test, and build debug APK`) turns green after pushing.
+
