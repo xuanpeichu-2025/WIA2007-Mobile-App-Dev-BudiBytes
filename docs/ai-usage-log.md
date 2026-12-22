@@ -1662,3 +1662,42 @@ The prompt was issued with the project GitHub URL and a screenshot of Section 5 
 
 * Keep the observer-detach and direct-executor patterns when adding new in-memory Room tests.
 
+### AI-2026-12-23-03 — Flag conflicting campus sites and escalate complete obstructions in demo triage
+
+| | |
+|---|---|
+| **Date** | 2026-12-23 (Asia/Kuala_Lumpur) |
+| **Author** | ZIXIANG2025 |
+| **Commit** | `(this commit)` — `Flag conflicting campus sites and escalate complete obstructions in demo triage` |
+| **Tool** | OpenAI Codex desktop, GPT-6, desktop app |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `AiTriageService.java`, `DemoAiTriageClient.java`, `AiTriageServiceTest.java` |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | The exact chat wording was not retained. The task record was: add demo severity rules for complete obstructions, check campus landmarks before showing dispatch advice, and add regression tests. |
+| **Verification** | All `98` JVM and `37` emulator tests passed. On the emulator, `RG-E212` showed High and requested site confirmation for KK8 versus Main Library. No live Gemini call was tested. |
+| **Human changes** | ZIXIANG2025 defined the complete-obstruction and conflicting-site rules, requested regression coverage and review before merge, and reviewed the generated behaviour. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> The exact prompt text was not preserved. The task record is reconstructed from the commit, PR #37 and the session summary.
+
+**What the AI drafted or reviewed**
+
+* `DemoAiTriageClient` — explicit complete-blockage patterns now escalate to High, with negation handling.
+* `AiTriageService` — compares known campus landmark aliases against the description and replaces conflicting dispatch advice with a location-confirmation prompt.
+* `AiTriageServiceTest` — drafted regression tests for conflicting-site and complete-obstruction cases.
+
+**How the team verified it**
+
+* All `98` JVM and `37` emulator tests passed.
+* Manual demo `RG-E212` with KK8 selected and Main Library in the description showed Fallen tree, High and a request to confirm the location.
+* Live Gemini inference was not tested.
+
+**What stayed with the team**
+
+* The severity policy for complete obstructions, the decision to ask for location confirmation instead of silently dispatching, and the acceptance of the false-positive trade-off were author judgements.
+* PR #37 explicitly requested manual review before merge; the module owner/team retained the merge decision.
+
+**Follow-ups**
+
+* Review the remaining manual demo cases listed in the QA matrix.
+
