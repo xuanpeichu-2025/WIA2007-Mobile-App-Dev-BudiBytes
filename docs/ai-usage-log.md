@@ -1498,3 +1498,91 @@ The prompt was issued with the project GitHub URL and a screenshot of Section 5 
 
 * Two-phone device test, real login so the server can check the admin role, photo upload.
 
+### AI-2026-12-22-13 — Implement persistent registration, sign-in, and Google Sign-In on `feature/login`
+
+| | |
+|---|---|
+| **Date** | 2026-12-22 (Asia/Kuala_Lumpur) |
+| **Author** | leejiancheng41-create |
+| **Commit** | `(this commit)` — `feat(auth): add persistent registration, email sign-in, and Google Sign-In` |
+| **Tool** | Google Antigravity IDE agent, Gemini 2.5 Pro assistant |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `gradle/libs.versions.toml`, `app/build.gradle.kts`, `com.um.rainguard.auth/*`, `CloudConfig.java`, `Constants.java`, `AuthPolicy.java`, `ReportRepository.java`, `BaseActivity.java`, `SettingsActivity.java`, `MainActivity.java`, `screen_sign_in.xml`, `screen_settings.xml`, 3 drawables, auth unit/instrumented tests, `FlowSupport.java`, `README.md`, `docs/module-specification.md`, `docs/cloud/`, `docs/ai-usage-log.md` |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | see below |
+| **Verification** | Branch `feature/login` created from `main`. Ran `.\gradlew.bat --no-daemon lintDebug testDebugUnitTest assembleDebug assembleDebugAndroidTest` with JDK 25 (`jdk-25.0.5.10002-hotspot`): **BUILD SUCCESSFUL** (0 lint errors; 74/74 JVM unit tests passed, 0 failures, 0 errors). Opt-in `-PextendedQa=true compileDebugAndroidTestJavaWithJavac` failed only on pre-existing `ExtraQA.java:184` (`recordModeratorOverride` missing `ReportCategory` parameter from prior PR #29). **Not run on an emulator/device yet, and live Firebase/Google Sign-In SHA-1 flow has not been exercised.** |
+| **Human changes** | Author requested a new branch with persistent user registration, asked for Google Login, chose Campus User + Admin registration (with Admin access code `UM-ADMIN-2026`, configurable via `ADMIN_ACCESS_CODE`), and allowed any valid email address. Code review, Firebase Console SHA-1/provider setup, and device testing remain with the author/team. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> 1. "ok i want you to create a new branch for the login , i need the login like other user can register a account and use that account everytime"
+> 2. Clarifying choices: "cant we use google login?", "Both Campus users and Admins, with an Admin access code required to register as Admin", "Any valid email address (e.g. Gmail, siswa.um.edu.my, um.edu.my)"
+> 3. Follow-up choices: "Both: 'Continue with Google' button + Email/Password registration & login (Firebase + local fallback so it always works)", "Use 'UM-ADMIN-2026' (also configurable via local.properties)"
+
+**What the AI drafted or reviewed**
+
+* `gradle/libs.versions.toml` & `app/build.gradle.kts` — drafted `com.google.android.gms:play-services-auth:21.3.0`, `BuildConfig.ADMIN_ACCESS_CODE` (default `UM-ADMIN-2026`) / `BuildConfig.GOOGLE_WEB_CLIENT_ID`, and optional `team-debug.keystore` debug signing so teammates share one registered Firebase SHA-1 (falling back to the default debug keystore on CI).
+* `app/src/main/java/com/um/rainguard/auth/` — drafted `AuthAccount`, `PasswordHasher` (minSdk-24-compatible PBKDF2-HMAC-SHA256 using `javax.crypto.Mac` + hex), `AccountCodec`, `AccountStore`, `InMemoryAccountStore`, `PrefsAccountStore` (separate `rainguard-auth-accounts` prefs surviving sign-out, pre-seeding the 3 demo accounts), `RemoteAuthGateway`, `FirebaseAuthClient` (REST Identity Toolkit client with local fallback), and `AuthService`.
+* `CloudConfig.java`, `Constants.java`, `AuthPolicy.java` — drafted optional `googleWebClientId`, auth preference constants (`AUTH_ACCOUNTS_PREFS`, `AUTH_UI_PREFS`, `REQUEST_GOOGLE_SIGN_IN`), and pure-Java `AuthPolicy.isValidEmail`.
+* `ReportRepository.java`, `BaseActivity.java`, `SettingsActivity.java`, `screen_settings.xml` — proposed switching session checks to `AuthService`, synced `displayName`/`UserRole`/`matricNo` into Room `users` (without storing passwords/tokens), showed role labels (`Student`, `Staff`, `Lecturer`, `Admin`), displayed account name and provider type in Settings, and signed out the Google client on sign-out.
+* `MainActivity.java`, `screen_sign_in.xml`, `input_field_background.xml`, `google_button_background.xml`, `ic_google_logo.xml` — drafted Sign In / Create Account tabs, Campus role selector (`Student`, `Staff`, `Lecturer`), optional Matric/Staff ID, Admin access code input, and "Continue with Google" button (with one-time Admin verification dialog).
+* Tests: `PasswordHasherTest`, `AccountCodecTest`, `AuthServiceTest`, updated `AuthPolicyTest`, `AuthRegistrationPersistenceTest` (`androidTest`), and proposed an update to `FlowSupport.java` (`extendedQa`).
+* Docs: updated `README.md`, `docs/module-specification.md`, `docs/cloud/README.md`, `docs/cloud/cloud.properties.example`, and appended this entry.
+
+**How the team verified it**
+
+* `git branch --show-current`: `feature/login`; `git diff --check`: clean.
+* `.\gradlew.bat --no-daemon lintDebug testDebugUnitTest assembleDebug assembleDebugAndroidTest` (JDK 25): **BUILD SUCCESSFUL**.
+* Test XML totals: 74/74 passed (`ExampleUnitTest` 1, `AiTriageServiceTest` 7, `AlertsRepositoryTest` 10, `AccountCodecTest` 2, `AuthServiceTest` 7, `PasswordHasherTest` 1, `CloudSyncEngineTest` 14, `ModerationRulesTest` 13, `CampusMapTest` 11, `CameraPhotosTest` 1, `AuthPolicyTest` 4, `CategoryLabelTest` 1, `StatusLabelTest` 2).
+* `-PextendedQa=true compileDebugAndroidTestJavaWithJavac` failed on pre-existing `ExtraQA.java:184` (`recordModeratorOverride` signature mismatch introduced before this branch).
+* Not verified on an emulator/device; `AuthRegistrationPersistenceTest`, `SignOutPrivacyTest`, Google Sign-In UI flow, and live Firebase Auth requests were not executed on hardware/emulator.
+
+**What stayed with the team**
+
+* Product decisions (hybrid Google + Email/Password auth, Admin access code requirement, open email domain policy), registering the Android debug SHA-1 and enabling Auth providers in Firebase Console, reviewing the diff, and running device/emulator QA before committing and merging.
+
+**Follow-ups**
+
+* Register debug keystore SHA-1 and Web Client ID in Firebase Console to test live Google Sign-In on a Play Services device/emulator.
+* Run `AuthRegistrationPersistenceTest` and `SignOutPrivacyTest` on an emulator.
+* Fix the pre-existing `ExtraQA.java:184` `recordModeratorOverride` call in a separate PR.
+
+### AI-2026-12-22-14 — Merge latest `origin/main` (`cc03a0e`) into `feature/login` (`5e8e232`)
+
+| | |
+|---|---|
+| **Date** | 2026-12-22 (Asia/Kuala_Lumpur) |
+| **Author** | leejiancheng41-create |
+| **Commit** | `(this commit)` — `chore(auth): merge origin/main into feature/login` (follows feature commit `5e8e232` for `AI-2026-12-22-13`) |
+| **Tool** | Google Antigravity IDE agent, Gemini 2.5 Pro assistant |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: Conflict resolution in `README.md`, `MainActivity.java`, `BaseActivity.java`, and appending this `docs/ai-usage-log.md` entry |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | see below |
+| **Verification** | Conflict-marker scan returned 0 matches; `.\gradlew.bat --no-daemon lintDebug testDebugUnitTest assembleDebug assembleDebugAndroidTest` and `.\gradlew.bat --no-daemon -PextendedQa=true compileDebugAndroidTestJavaWithJavac` all passed under JDK 25 (**BUILD SUCCESSFUL**, 92/92 JVM unit tests passed, 0 failures). **Not run on an emulator/device yet.** |
+| **Human changes** | Author requested committing `feature/login` first following `README.md` / `AI-01`, then pulling latest `main` changes into `feature/login` and preferring latest `main` behavior on conflicts. Final review, device run, and push/PR decision remain with the author. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> 1. "make a commit message first (ReadME.md / AIUsagelog.md)then pull the lastest main changes to this branch, and if anything conflict , just use the lastest main changes,"
+
+**What the AI drafted or reviewed**
+
+* `README.md` — adopted `origin/main`'s OpenStreetMap / Google Maps Hazard Map wording, Room schema version 3 note, and Cloud row alongside the `feature/login` sign-in summary.
+* `MainActivity.java` — adopted `origin/main`'s `UIUtils.keepClearOfSystemBars(rootContent)`, emergency-notification `EXTRA_PAGE` (`"notifications"`) routing, and `finishAffinity()` navigation on auto-login and post-login redirects while retaining `AuthService` validation, registration, and Google Sign-In.
+* `BaseActivity.java` — kept `origin/main`'s `watchingAlerts` global emergency-alert observer, `UIUtils.keepClearOfSystemBars`, and `openAlone`/`goBack` navigation alongside `AuthService` session validation and dynamic role badge updates.
+* `docs/ai-usage-log.md` — recorded commit `5e8e232` for `AI-2026-12-22-13` and appended this merge entry.
+
+**How the team verified it**
+
+* `git grep -n "<<<<<<<\|=======\|>>>>>>>" -- ":!docs/ai-usage-log.md"`: 0 matches; `git diff --check`: clean.
+* `.\gradlew.bat --no-daemon lintDebug testDebugUnitTest assembleDebug assembleDebugAndroidTest` (JDK 25): **BUILD SUCCESSFUL**; 92/92 JVM unit tests passed (`ExampleUnitTest` 1, `AiTriageServiceTest` 7, `DemoAiWordsTest` 4, `AlertsRepositoryTest` 13, `HazardAlertsTest` 4, `AccountCodecTest` 2, `AuthServiceTest` 7, `PasswordHasherTest` 1, `CloudSyncEngineTest` 14, `DemoAlertTest` 1, `ModerationRulesTest` 13, `CampusMapTest` 11, `MapCameraTest` 6, `CameraPhotosTest` 1, `AuthPolicyTest` 4, `CategoryLabelTest` 1, `StatusLabelTest` 2).
+* `.\gradlew.bat --no-daemon -PextendedQa=true compileDebugAndroidTestJavaWithJavac` (JDK 25): **BUILD SUCCESSFUL** (resolved via `origin/main`'s updated `ExtraQA.java`).
+* Not verified on a running device or emulator after the merge.
+
+**What stayed with the team**
+
+* Deciding the merge conflict policy (preferring latest `main` behavior), reviewing the merged branch, testing on hardware/emulator, and pushing/opening the PR.
+
+**Follow-ups**
+
+* Run manual/instrumented QA on the attached device (`30667699140046T`) or an emulator, then push `feature/login` to `origin`.
+
