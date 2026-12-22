@@ -1701,3 +1701,40 @@ The prompt was issued with the project GitHub URL and a screenshot of Section 5 
 
 * Review the remaining manual demo cases listed in the QA matrix.
 
+### AI-2026-12-23-04 — Migrate triage to Gemini 3.6 Flash and test the REST client offline
+
+| | |
+|---|---|
+| **Date** | 2026-12-23 (Asia/Kuala_Lumpur) |
+| **Author** | ZIXIANG2025 |
+| **Commit** | `(this commit)` — `Migrate triage to Gemini 3.6 Flash and test the REST client offline` |
+| **Tool** | OpenAI Codex desktop, GPT-6, desktop app |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `GeminiAiTriageClient.java`, `GeminiRequestTest.java` |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | The exact chat wording was not retained. The task record was: move the client to `gemini-3.6-flash`, switch to header authentication, parse multipart JSON answers, and add offline tests. |
+| **Verification** | `98` JVM and `41` emulator tests passed, including four offline Gemini client tests. No key was configured, so model access and live inference remain unverified. |
+| **Human changes** | ZIXIANG2025 chose Gemini 3.6 Flash and header authentication, requested the multipart/offline-test work, and requested review before merge. No live key was configured. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> The exact prompt text was not preserved. The task record is reconstructed from the commit, PR #37 and the session summary.
+
+**What the AI drafted or reviewed**
+
+* `GeminiAiTriageClient` — `MODEL_NAME = "gemini-3.6-flash"`, header authentication (`x-goog-api-key`), multipart/`thought` response parsing, and removal of the unsupported temperature setting.
+* `GeminiRequestTest` — four offline tests of the request/response handling.
+
+**How the team verified it**
+
+* `98` JVM and `41` emulator tests passed, including the four offline Gemini tests.
+* No key was configured, so live model access and inference were not verified.
+
+**What stayed with the team**
+
+* The provider/model choice, the authentication approach, and the decision to accept no live-key verification were the author's.
+* PR #37 asked the team to review the migration before merge; the review request did not include a live key.
+
+**Follow-ups**
+
+* Test the migration with a local key and synthetic reports before submission; do not post keys in the PR.
+
