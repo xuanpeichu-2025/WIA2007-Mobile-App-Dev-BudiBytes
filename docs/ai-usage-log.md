@@ -1384,3 +1384,41 @@ The prompt was issued with the project GitHub URL and a screenshot of Section 5 
 
 * Rerun the maintenance cases on an emulator.
 
+### AI-2026-12-22-12 — Add optional cloud database sync (Firebase Realtime Database)
+
+| | |
+|---|---|
+| **Date** | 2026-12-22 (Asia/Kuala_Lumpur) |
+| **Author** | Xuan Pei (`xuanpeichu-2025`) |
+| **Commit** | `(this commit)` — feat(cloud): sync reports, triage, history and alerts through Firebase |
+| **Tool** | Claude, Claude Opus 5.6, chat |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `cloud/` package, `CloudDao`, start/stop hook in `BaseActivity`, `docs/cloud/`, `CloudSyncEngineTest` |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | see below |
+| **Verification** | 14 JVM tests pass; two simulated phones synced through a fake Firebase server; the security rules were checked with an offline rule checker. **Not built with Gradle, not run on a device and not run against a real Firebase project when this entry was written.** |
+| **Human changes** | Xuan Pei chose the optional Firebase Realtime Database mirror, kept Room as the authoritative store, reviewed the sync/merge code, the offline security-rule check and the multi-device JVM simulation, and approved PR #26. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> 1. "develop the cloud database and push it to github"
+
+**What the AI drafted or reviewed**
+
+* `cloud/CloudSyncEngine`, `CloudMerge`, `CloudTable` — compare phone, cloud and last sync, and send only changed fields.
+* `cloud/CloudApi`, `CloudJson`, `CloudConfig` — Firebase over HTTPS with anonymous sign-in, no new library.
+* `cloud/RoomStore`, `CloudRows`, `CloudSync`, `database/CloudDao` — connect the sync to the existing Room tables. No table changed, so the database version stays 1.
+* `BaseActivity` — sync runs only while a screen is visible.
+* `docs/cloud/` — setup guide, security rules and example settings.
+
+**How the team verified it**
+
+* See Verification. The Android classes were compiled against hand-written stand-ins for the Android and Room classes, not the real SDK.
+
+**What stayed with the team**
+
+* The decision to add a cloud database came from the Week 6 plan; Xuan Pei reviewed the implementation and security rules, kept the mirror optional, and retained device testing as a follow-up.
+
+**Follow-ups**
+
+* Two-phone device test, real login so the server can check the admin role, photo upload.
+
