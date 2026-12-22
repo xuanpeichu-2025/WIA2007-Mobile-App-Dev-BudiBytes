@@ -1349,3 +1349,38 @@ The prompt was issued with the project GitHub URL and a screenshot of Section 5 
 
 * Wait for GitHub Actions (`Lint, test, and build debug APK`) to finish green on PR #23 before merging into `main`.
 
+### AI-2026-12-22-09 — Block moderation actions from the wrong report status (U-3)
+
+| | |
+|---|---|
+| **Date** | 2026-12-22 (Asia/Kuala_Lumpur) |
+| **Author** | Xuan Pei (`xuanpeichu-2025`) |
+| **Commit** | `(this commit)` — `fix(moderation): allow each action from one status only (AI-2026-12-22-09)` |
+| **Tool** | Anthropic Claude, Claude Opus 5.6, chat |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `ModerationRules.java`, `ModerationRulesTest.java`, this entry |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | see below |
+| **Verification** | `ModerationRulesTest` 13/13 passed on a plain JVM with stand-ins for the Android and Room classes. The same tests on the old code: 2 of 13 failed, as expected. **Gradle build and device test had not been run when this entry was written.** |
+| **Human changes** | Xuan Pei selected task U-3, reviewed the status-transition table against MS-01, approved the fix, and merged PR #25 after the JVM tests passed. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> 1. "which one needs code? can you straight write the code and push to GitHub? if can't guide me step by step on how to do it"
+
+**What the AI drafted or reviewed**
+
+* `ModerationRules.java` — verify, reject and mark duplicate now need `PENDING_MODERATOR`; update progress now needs `IN_PROGRESS`. The existing checks for assign and resolve use the same helper.
+* `ModerationRulesTest.java` — 5 new tests: every wrong status is refused, and the normal flow still works from start to finish.
+
+**How the team verified it**
+
+* See Verification.
+
+**What stayed with the team**
+
+* Choosing the task, reviewing the status rules, and deciding to merge; the device rerun remains a tracked QA item.
+
+**Follow-ups**
+
+* Rerun the maintenance cases on an emulator.
+
