@@ -1586,3 +1586,41 @@ The prompt was issued with the project GitHub URL and a screenshot of Section 5 
 
 * Run manual/instrumented QA on the attached device (`30667699140046T`) or an emulator, then push `feature/login` to `origin`.
 
+### AI-2026-12-23-01 — Preserve campus map coordinates when reporting at an existing hazard
+
+| | |
+|---|---|
+| **Date** | 2026-12-23 (Asia/Kuala_Lumpur) |
+| **Author** | ZIXIANG2025 |
+| **Commit** | `(this commit)` — `Preserve campus map coordinates when reporting at an existing hazard` |
+| **Tool** | OpenAI Codex desktop, GPT-6, desktop app |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `PublicHazards.java`, `ReportSubmissionActivity.java`, `CampusFlowTest.java` |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | The exact chat wording was not retained. The task record was: make Report here and named Report sites use the coordinates of the rendered map marker, and add KK8 regression assertions. |
+| **Verification** | `92` JVM tests passed; `37` emulator tests passed on rerun after an initial Room-close error; manual KK8 verification confirmed the same coordinates before and after approval, with both reports under one marker. |
+| **Human changes** | ZIXIANG2025 found the coordinate mismatch during manual map use, specified that the rendered marker coordinates are the source of truth, reviewed the coordinate handoff and KK8 assertions, and approved PR #35. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> The exact prompt text was not preserved. This task record is reconstructed from the commit, PR #35 and the session summary.
+
+**What the AI drafted or reviewed**
+
+* `PublicHazards.java` — Report here now passes `CampusMap.latLng(h)` (the coordinates used for the rendered marker, including legacy reports) instead of raw report latitude/longitude fields.
+* `ReportSubmissionActivity.java` — named sites use their defined coordinates; a map launch uses the selected coordinates when valid; no zero/zero fallback overwrites them.
+* `CampusFlowTest.java` — asserts the KK8 latitude/longitude extras at the prefill step.
+
+**How the team verified it**
+
+* PR #35 records `92` JVM tests passed and `37` emulator tests passed on rerun after an initial `VerificationModuleTest` Room-close error.
+* Manual KK8 verification confirmed the marker coordinates were preserved through submission and approval and both reports shared one marker.
+* No live Google Maps key/tile test is claimed in this entry.
+
+**What stayed with the team**
+
+* The manual QA finding, the decision to use one coordinate source for marker rendering and Report here, and the KK8 acceptance scenario were the author's.
+
+**Follow-ups**
+
+* Keep map coordinate assertions in `CampusFlowTest` when the marker-handoff code changes.
+
