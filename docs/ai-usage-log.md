@@ -1624,3 +1624,41 @@ The prompt was issued with the project GitHub URL and a screenshot of Section 5 
 
 * Keep map coordinate assertions in `CampusFlowTest` when the marker-handoff code changes.
 
+### AI-2026-12-23-02 — Stabilize Module 4 and Module 1 test database lifecycle
+
+| | |
+|---|---|
+| **Date** | 2026-12-23 (Asia/Kuala_Lumpur) |
+| **Author** | ZIXIANG2025 |
+| **Commit** | `(this commit)` — `Stabilize verification and reporting tests before Room teardown` |
+| **Tool** | OpenAI Codex desktop, GPT-6, desktop app |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `ReportRepository.java`, `VerificationModuleTest.java`, `HazardReportingModuleTest.java` |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | The exact chat wording was not retained. The task record was: detach LiveData observers before closing test databases, make test writes deterministic, remove timing sleeps, and keep the production default executor. |
+| **Verification** | Final validation passed `92` JVM tests, ten consecutive rounds of both classes (`12` tests each), and the full `37`-test emulator suite. |
+| **Human changes** | ZIXIANG2025 specified deterministic test executors and the requirement to preserve the production executor, reviewed the observer-detach and UI-thread vote handling, and approved PR #36. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> The exact prompt text was not preserved. The task record is reconstructed from the commit, PR #36 and the session summary.
+
+**What the AI drafted or reviewed**
+
+* `ReportRepository` — injected a test executor while retaining the production default, exposed the report source/observer, and drafted `detachReportObserver()` for test teardown.
+* `VerificationModuleTest` and `HazardReportingModuleTest` — configured direct executors, removed the repository observer before closing the database, and proposed replacing timing sleeps with transaction assertions.
+* `HazardReportingModuleTest` — moved vote calls onto the UI thread, matching `PublicHazards`.
+
+**How the team verified it**
+
+* Final validation passed `92` JVM tests.
+* Ten consecutive rounds of `VerificationModuleTest` and `HazardReportingModuleTest` passed (`12` tests each).
+* The full `37`-test emulator suite passed.
+
+**What stayed with the team**
+
+* The test-lifecycle diagnosis, the decision to keep the app's default executor, and the acceptance bar for deterministic reruns were author-led.
+
+**Follow-ups**
+
+* Keep the observer-detach and direct-executor patterns when adding new in-memory Room tests.
+
