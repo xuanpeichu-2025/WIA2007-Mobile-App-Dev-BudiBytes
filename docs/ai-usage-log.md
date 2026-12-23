@@ -1853,3 +1853,43 @@ The prompt was issued with the project GitHub URL and a screenshot of Section 5 
 **Follow-ups**
 
 * Measure real latency and response quality with a local key before submission.
+
+### AI-2026-12-23-08 — Share report photos between phones
+
+| | |
+|---|---|
+| **Date** | 2026-12-23 (Asia/Kuala_Lumpur) |
+| **Author** | Xuan Pei (`xuanpeichu-2025`) |
+| **Commit** | `(this commit)` — `Share report photos between phones` |
+| **Tool** | Anthropic Claude, Claude Opus 5.6, chat |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `cloud/PhotoFiles.java`, `cloud/PhotoSync.java`, `CloudApi.java`, `CloudJson.java`, `CloudSync.java`, `CloudTable.java`, `RoomStore.java`, `CloudDao.java`, `ReportDetailsActivity.java`, `GeminiAiTriageClient.java`, `PhotoSyncTest.java`, `docs/cloud/` |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | The exact chat wording was not retained. The task record was: extend the existing Firebase cloud mirror to share report/completion photos between phones, resize them before upload, and add security rules and tests. |
+| **Verification** | `PhotoSyncTest` was added and the JVM suite passes. No live Firebase two-phone sync or device run is claimed in this entry. |
+| **Human changes** | Xuan Pei chose to extend the existing Firebase mirror to photos, set the 1024-pixel resize and per-photo size limit, reviewed the shared-photo security rules and privacy warnings, and accepted the commit. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> The exact prompt text was not preserved. This retrospective entry is based on the commit, the PR #40 description and the session summary.
+
+**What the AI drafted or reviewed**
+
+* `PhotoFiles`/`PhotoSync` — resize report and completion photos to 1024 pixels and upload them under `rainguardPhotos`.
+* `CloudApi`, `CloudJson`, `CloudSync`, `CloudTable`, `RoomStore`, `CloudDao` — cloud read/write support for the photo payloads without a Room schema change.
+* `ReportDetailsActivity` — display photos received from another phone.
+* `docs/cloud/database.rules.json` and `docs/cloud/README.md` — add read/write rules and privacy/limits documentation.
+* `PhotoSyncTest` — JVM coverage of the photo sync path.
+
+**How the team verified it**
+
+* `PhotoSyncTest` is included in the JVM suite, which passes.
+* The security rules and README document that any signed-in phone can read shared photos and that a second completion photo is not replaced.
+* No live Firebase project/two-phone test is claimed for this commit.
+
+**What stayed with the team**
+
+* The decision to share photos through the optional cloud mirror, the 1024-pixel limit, and the privacy warnings were the author's.
+
+**Follow-ups**
+
+* Run a two-phone test against a real Firebase project and publish the updated rules before submission.
