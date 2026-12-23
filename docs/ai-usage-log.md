@@ -1776,3 +1776,44 @@ The prompt was issued with the project GitHub URL and a screenshot of Section 5 
 **Follow-ups**
 
 * Recheck the location-warning wording on a device during the next manual regression pass.
+
+### AI-2026-12-23-06 — Add UM faculties, colleges and buildings to the report locations
+
+| | |
+|---|---|
+| **Date** | 2026-12-23 (Asia/Kuala_Lumpur) |
+| **Author** | Xuan Pei (`xuanpeichu-2025`) |
+| **Commit** | `(this commit)` — `Add UM faculties, colleges and buildings to the report locations` |
+| **Tool** | Google Antigravity IDE agent, Claude Opus assistant |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `CampusPlaces.java`, `CampusMap.java`, `CampusZones.java`, `ReportSubmissionActivity.java`, `screen_report_submission.xml`-related location labels, tests and docs |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | The exact chat wording was not retained. The task record was: add UM faculties, colleges and other campus buildings to the report location list, using OpenStreetMap names/coordinates and keeping each place in a known zone. |
+| **Verification** | `CampusPlacesTest` and `CampusMapTest` pass in the JVM suite; the test APKs compile. No live map-tile/device test is claimed in this entry. |
+| **Human changes** | Xuan Pei selected the OpenStreetMap UM dataset and the faculty/college/building scope, reviewed the place-to-zone mapping and test cases, and accepted the commit. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> The exact prompt text was not preserved. This retrospective entry is based on the commit and the session summary.
+
+**What the AI drafted or reviewed**
+
+* `CampusPlaces.java` — the OpenStreetMap-derived list of UM faculties, colleges and other buildings with coordinates and zones.
+* `CampusMap.java` — merged the added places into the map lookup and marker naming.
+* `CampusZones.java`, `ReportSubmissionActivity.java` and related UI/tests — expanded the selectable location list and proposed an update to the location labels.
+* `CampusPlacesTest` and `CampusMapTest` — uniqueness, known-zone, on-campus distance and marker-placement checks.
+* `docs/database-layer.md` and `docs/module-specification.md` — small location-list updates.
+
+**How the team verified it**
+
+* `CampusPlacesTest` checks every place is unique, in a known zone, within campus bounds and drawable on the street map.
+* `CampusPlacesTest` checks each college has its own zone and that named places without stored coordinates still resolve.
+* `CampusMapTest` and the rest of the JVM suite pass; the test APKs compile.
+* No live map-tile/device run is claimed for this commit.
+
+**What stayed with the team**
+
+* The dataset choice, the campus-place scope, and the zone mapping were the author's decisions.
+
+**Follow-ups**
+
+* Recheck the expanded location list on a device with a live map key during the next QA pass.
