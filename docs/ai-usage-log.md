@@ -1817,3 +1817,39 @@ The prompt was issued with the project GitHub URL and a screenshot of Section 5 
 **Follow-ups**
 
 * Recheck the expanded location list on a device with a live map key during the next QA pass.
+
+### AI-2026-12-23-07 — Use a faster Gemini model setting for triage
+
+| | |
+|---|---|
+| **Date** | 2026-12-23 (Asia/Kuala_Lumpur) |
+| **Author** | Lee Jian Cheng (`leejiancheng41-create`) |
+| **Commit** | `(this commit)` — `fix(ai): changes the gemini model so that the response will be faster` |
+| **Tool** | Google Antigravity IDE agent, Gemini 2.5 Pro assistant |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `GeminiAiTriageClient.java`, `GeminiRequestTest.java` |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | The exact chat wording was not retained. The task record was: switch the Gemini triage request to a faster model/setting without changing the existing JSON contract. |
+| **Verification** | `GeminiRequestTest` was updated; the JVM suite passes. No live Gemini key was configured, so live latency and response quality remain unverified. |
+| **Human changes** | Lee Jian Cheng chose the latency goal, selected the faster model/thinking setting, reviewed the request-test change, and accepted the commit. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> The exact prompt text was not preserved. This retrospective entry is based on the commit and the session summary.
+
+**What the AI drafted or reviewed**
+
+* `GeminiAiTriageClient` — model changed from `gemini-3.6-flash` to `gemini-3.5-flash-lite`, with `thinkingLevel: "MINIMAL"` in the request config.
+* `GeminiRequestTest` — proposed an update for the new model/thinking configuration.
+
+**How the team verified it**
+
+* The updated `GeminiRequestTest` and the JVM suite pass.
+* No live key was configured, so latency and model response quality were not verified.
+
+**What stayed with the team**
+
+* The speed-versus-quality trade-off and the model/setting choice were the author's.
+
+**Follow-ups**
+
+* Measure real latency and response quality with a local key before submission.
