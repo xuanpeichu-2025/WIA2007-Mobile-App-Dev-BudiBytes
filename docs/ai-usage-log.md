@@ -1738,3 +1738,41 @@ The prompt was issued with the project GitHub URL and a screenshot of Section 5 
 
 * Test the migration with a local key and synthetic reports before submission; do not post keys in the PR.
 
+### AI-2026-12-23-05 — Fix location warnings, blocked access advice, and report count
+
+| | |
+|---|---|
+| **Date** | 2026-12-23 (Asia/Kuala_Lumpur) |
+| **Author** | Xuan Pei (`xuanpeichu-2025`) |
+| **Commit** | `(this commit)` — `fix: location warnings, blocked access advice and report count` |
+| **Tool** | Google Antigravity IDE agent, Claude Opus assistant |
+| **AI used for** | Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising) for: `AiTriageService.java`, `DemoAiTriageClient.java`, `DashboardActivity.java`, `MyReportsActivity.java`, `UIUtils.java`, `TriageWordingTest.java` |
+| **Level 2 scope** | Permitted Level 2 assistance only (brainstorming, wording, refactoring, documentation/test scaffolding, summarising); the team retained design, core logic, debugging, verification and acceptance. |
+| **Prompts** | The exact chat wording was not retained. The task record was the three manual-regression findings: people names should not trigger location warnings, locked-gate/blocked-access wording should ask for an access check instead of a drain response, and the report count should be singular for one report. |
+| **Verification** | The new `TriageWordingTest` cases pass in the JVM suite. The branch's preceding Gemini and triage entries record the broader JVM/emulator runs; this entry does not claim a separate live Gemini test. |
+| **Human changes** | Xuan Pei reported the three regressions from manual use, defined the desired access advice and singular report-count wording, reviewed the wording tests, and accepted the commit. The team retained design, core logic, debugging and acceptance ownership; AI output was a reviewed draft. |
+
+**Prompts**
+
+> The exact prompt text was not preserved. This retrospective entry is based on the commit, the manual-regression case names and the session summary.
+
+**What the AI drafted or reviewed**
+
+* `AiTriageService` — landmark alias matching now ignores people-named phrases such as "engineering team" and "library staff", while still warning about real conflicting sites.
+* `DemoAiTriageClient` — a locked gate/blocked access route with no drainage keyword is treated as `OTHER`, given an access-check action and safety advice, and no longer described as a drain.
+* `UIUtils.reportCount` and the dashboard/my-reports call sites — singular/plural report count.
+* `TriageWordingTest` — six regression tests for people-vs-place, access-problem, drain and report-count cases.
+
+**How the team verified it**
+
+* The new `TriageWordingTest` covers the three reported regressions and the existing drain/blocked-road cases.
+* The JVM suite passes with the new tests.
+* No separate device/emulator run is claimed for this commit.
+
+**What stayed with the team**
+
+* The regression findings, wording policy, and acceptance tests were the author's.
+
+**Follow-ups**
+
+* Recheck the location-warning wording on a device during the next manual regression pass.
